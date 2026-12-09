@@ -6,9 +6,9 @@ const cards = [
 ]
 
 function CardList () {
-    const cardItems = cards.map((card => <li>{card}</li>));
+    const cardItems = cards.map(card => <li>{card}</li>);
 
-        return <><div className="card-list"><span>{cardItems}</span></div></>
+        return <div className="card-list"><ul>{cardItems}</ul></div>
     }
 
 
