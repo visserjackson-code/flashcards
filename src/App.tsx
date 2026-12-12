@@ -19,7 +19,37 @@ const sampleCards: Flashcard[] = [
 
 function App() {
   const [cards, setCards] = useState<Flashcard[]>(sampleCards);
-  return <CardList cards={sampleCards} />;
+  const [question, setQuestion] = useState("");
+  const [answer, setAnswer] = useState("");
+
+  return (
+    <>
+      {" "}
+      <CardList cards={cards} />
+      <h1>Add a new card:</h1>
+      <input
+        placeholder="Question:"
+        value={question}
+        onChange={(e) => setQuestion(e.target.value)}
+      />
+      <input
+        placeholder="Answer:"
+        value={answer}
+        onChange={(e) => setAnswer(e.target.value)}
+      />
+      <button
+        onClick={() =>
+          setCards([...cards, {
+            id: Date.now(),
+            question: question,
+            answer: answer,
+          }])
+        }
+      >
+        Add Card
+      </button>
+    </>
+  );
 }
 
 export default App;
