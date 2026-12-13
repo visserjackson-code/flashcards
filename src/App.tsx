@@ -22,6 +22,25 @@ function App() {
   const [question, setQuestion] = useState("");
   const [answer, setAnswer] = useState("");
 
+  const handleAdd = () => {
+    const questionTrimmed = question.trim();
+    const answerTrimmed = answer.trim();
+    if (questionTrimmed === "" || answerTrimmed === "") {
+      alert("Question or answer field(s) missing. Try again.");
+      return;
+    }
+    setCards([
+      ...cards,
+      {
+        id: Date.now(),
+        question: questionTrimmed,
+        answer: answerTrimmed,
+      },
+    ]);
+    setQuestion("");
+    setAnswer("");
+  };
+
   return (
     <>
       {" "}
@@ -37,17 +56,7 @@ function App() {
         value={answer}
         onChange={(e) => setAnswer(e.target.value)}
       />
-      <button
-        onClick={() =>
-          setCards([...cards, {
-            id: Date.now(),
-            question: question,
-            answer: answer,
-          }])
-        }
-      >
-        Add Card
-      </button>
+      <button onClick={handleAdd}>Add Card</button>
     </>
   );
 }
