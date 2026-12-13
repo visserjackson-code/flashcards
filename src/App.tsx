@@ -22,7 +22,8 @@ function App() {
   const [question, setQuestion] = useState("");
   const [answer, setAnswer] = useState("");
 
-  const handleAdd = () => {
+  const handleSubmit = (e: React.ChangeEvent) => {
+    e.preventDefault();
     const questionTrimmed = question.trim();
     const answerTrimmed = answer.trim();
     if (questionTrimmed === "" || answerTrimmed === "") {
@@ -43,20 +44,25 @@ function App() {
 
   return (
     <>
-      {" "}
       <CardList cards={cards} />
       <h1>Add a new card:</h1>
-      <input
-        placeholder="Question:"
-        value={question}
-        onChange={(e) => setQuestion(e.target.value)}
-      />
-      <input
-        placeholder="Answer:"
-        value={answer}
-        onChange={(e) => setAnswer(e.target.value)}
-      />
-      <button onClick={handleAdd}>Add Card</button>
+      <form onSubmit={handleSubmit}>
+        <input
+          placeholder="Question:"
+          name="question"
+          aria-label="question"
+          value={question}
+          onChange={(e) => setQuestion(e.target.value)}
+        />
+        <input
+          placeholder="Answer:"
+          name="answer"
+          aria-label="answer"
+          value={answer}
+          onChange={(e) => setAnswer(e.target.value)}
+        />
+        <button type="submit">Add Card</button>
+      </form>
     </>
   );
 }
